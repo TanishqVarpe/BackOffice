@@ -1,33 +1,26 @@
+"""Small OpenRouter chat completion helper."""
 
 import os
 from pathlib import Path
-from openai import OpenAI
+
 from dotenv import load_dotenv
+from openai import OpenAI
 
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / ".env")
 
-OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-if not OPENROUTER_API_KEY:
-    raise RuntimeError("OPENROUTER_API_KEY is missing. Set it in the project .env file or environment.")
 
-client = OpenAI(
-    api_key=OPENROUTER_API_KEY,
-    base_url="https://openrouter.ai/api/v1"
-)
-
-def generate(prompt, model="openrouter/free"):
-
-    response = client.chat.completions.create(
-        model=model,
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
+def generate(prompt: str, model: str | None = None, *, system: str | None = None) -> str:
+    api_key = os.getenv("OPENROUTER_API_KEY")
+    if not api_key:
+        raise RuntimeError("OPENROUTER_API_KEY is missing. Add it to the project .env file.")
+    client = OpenAI(api_key=api_key, base_url="https://openrouter.ai/api/v1")
+    messages = []
+    if system:
+        messages.append({"role": "system", "content": system})
+    messages.append({"role": "user", "content": prompt})
+    result = client.chat.completions.create(
+        model=model or os.getenv("OPENROUTER_MODEL", "openrouter/free"),
+        messages=messages,
     )
-
-    return response.choices[0].message.content
-
-
-    
+    return result.choices[0].message.content or ""
