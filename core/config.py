@@ -16,3 +16,4 @@ GMAIL_CREDENTIALS_FILE = Path(os.getenv("GMAIL_CREDENTIALS_FILE", ROOT / "creden
 GMAIL_TOKEN_FILE = Path(os.getenv("GMAIL_TOKEN_FILE", ROOT / "token.json"))
 GMAIL_QUERY = os.getenv("GMAIL_QUERY", "in:inbox is:unread")
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free")
+DATABASE_URL = os.getenv("DATABASE_URL", "")

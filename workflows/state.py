@@ -13,5 +13,7 @@ class EmailState:
     summary: str = ""
     needs_human: bool = False
     reply: str = ""
+    order_number: str | None = None
+    matched_order: dict | None = None
     outcome: str = "pending"
     reason: str = ""
