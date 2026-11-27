@@ -1,11 +1,11 @@
-"""Data models for the PostgreSQL retail dataset."""
+"""SQLite data models and synthetic retail support data."""
 
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class Customer:
-    id: str
+    id: int
     name: str
     email: str
 
@@ -13,15 +13,15 @@ class Customer:
 @dataclass(frozen=True)
 class Order:
     id: str
-    customer_id: str
+    customer_id: int
     product: str
     status: str
     order_date: str
     estimated_delivery: str
     tracking_number: str
     amount: float
-    unit_price: float | None = None
-    delivery_fee: float | None = None
+    unit_price: float = 0.0
+    delivery_fee: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -31,6 +31,6 @@ class Product:
     category: str
     description: str
     unit_price: float
-    delivery_fee: float | None
+    delivery_fee: float
     warranty_months: int
     availability: str

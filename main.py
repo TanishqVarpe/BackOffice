@@ -26,15 +26,6 @@ def main() -> None:
         except Exception as exc:
             print(f"  Processing error: {exc}")
             continue
-        if state.order_number:
-            print(f"  Order reference: {state.order_number}")
-        if state.matched_order:
-            label = "Matched order" if state.orders else "Order found for manual review"
-            order = state.matched_order
-            print(f"  {label}: {order['id']} | {order['product']} | {order['status']}")
-        elif state.orders:
-            for order in state.orders:
-                print(f"  Customer order: {order['id']} | {order['product']} | {order['status']}")
         print(f"  Category: {state.category} | Outcome: {state.outcome}")
         print(f"  Summary: {state.summary}")
         print(f"  Note: {state.reason}")
